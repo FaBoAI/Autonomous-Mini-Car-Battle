@@ -116,17 +116,17 @@ a.badge{font-size:12px;letter-spacing:.01em}
 <time class="desktop" id="total">03:23.90</time>
 <select aria-label="再生速度" id="speed"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></div>
 <div class="meta">
-<details><summary>再現方法と操作</summary><div class="notes"><p>会場録音からRCカーの走行音を抽出しました。ほかの音と重なる場面では走行音が弱くなることがあります。</p><p>車両の位置と向きを約0.1秒ごとに推定し、会場の3Dガウス上で再生します。番号はチームの識別用です。</p><p>「色」で会場の色の表現を切り替えられます。場面を選ぶと一時停止し、全景に戻ります。</p>
+<details><summary>再現方法と操作</summary><div class="notes"><p>会場録音からRCカーの走行音を抽出しました。ほかの音と重なる場面では走行音が弱くなることがあります。</p><p>車両の位置と向きを約0.1秒ごとに推定し、会場の3Dガウス上で再生します。番号はチームの識別用です。</p><p>全景と真上では、上空からの観測を加えて床と壁を再構成した「GS 20 俯瞰」を表示します。床の一部は周囲の色から補間しています。低い視点では従来のGSに切り替わります。右下の「↻」で表示を比較できます。場面を選ぶと一時停止し、全景に戻ります。</p>
 <p>①奇走！珍獣チーム　②チームひとり　③F3_pixel_f</p>
 <p>追跡点の間は補間し、追跡できない区間ではその車両を隠します。車体は各チームの車両をもとにした模型です。軸距は260 mmと仮定しています。「位置固定」は静止と推定して同じ座標に置いた区間です。再設置や接触で動いた区間も含むため、表示中の車体が常に自走しているとは限りません。車輪の回転と舵角は軌跡から計算した演出です。</p>
 <p>車名を選ぶと追従します。「全景」で視点をリセットできます。「軌跡」は直近約1.5秒の推定経路を表示します。</p>
 <p>ドラッグで回転、Shift＋ドラッグで全景を移動、ホイールやピンチでズームできます。左右キーで1サンプルずつ送り、スペースで再生・一時停止できます。</p>
 </div></details>
 <small class="desktop">車名を選んで追従　/　ドラッグで回転　/　ホイールでズーム</small>
-<div class="toggles"><button id="col" aria-live="polite" data-mode="18" title="色の比較　方向別18 → 共通17 → 基準">色 18 方向別 ↻</button><button id="sync" aria-pressed="true">場面</button><button id="tags" aria-pressed="true">車名</button><button id="trails" aria-pressed="true">軌跡</button></div>
+<div class="toggles"><button id="col" aria-live="polite" data-mode="20" title="俯瞰と従来のGSを比較">GS 20 俯瞰 ↻</button><button id="sync" aria-pressed="true">場面</button><button id="tags" aria-pressed="true">車名</button><button id="trails" aria-pressed="true">軌跡</button></div>
 </div></footer>
 <audio src="motor.m4a" id="motor" preload="metadata" playsinline></audio>
 
-<script id="data" type="application/json">{"world":"../gs-assets/course-6a20b6941ea8e6c5.bin","path":"../gs-assets/path-5c3ed71d1a3fa93a.bin","period":0.1001,"inverse":[-0.03525526542374379,0.3237007571374189,-1.1050450164678947,0.004562272817120192,-1.1055148963040782,-0.3239839533811698,-1.1514711695299236,-0.014291123483181968,0.032550143823720734],"models":["../gs-assets/car-e126488c1734e214.bin","../gs-assets/car-84f9ddd701be04aa.bin","../gs-assets/car-faabab5f540314f0.bin"],"race":{"start":188,"stride":3,"initial":470,"chapters":[[0],[188],[466],[523],[887],[1500]],"models":[{"tag_height":0.272,"wheel_radius":0.033,"half_track":0.07944},{"tag_height":0.2039,"wheel_radius":0.033,"half_track":0.07995},{"tag_height":0.3177,"wheel_radius":0.033,"half_track":0.079555}]}}</script>
-<script src="../gs-assets/replay-6bdd02d9c58b27f1.js"></script>
+<script id="data" type="application/json">{"overhead":"../gs-assets/overhead-d034c4e9a66ac947.bin","world":"../gs-assets/course-6a20b6941ea8e6c5.bin","path":"../gs-assets/path-5c3ed71d1a3fa93a.bin","period":0.1001,"inverse":[-0.03525526542374379,0.3237007571374189,-1.1050450164678947,0.004562272817120192,-1.1055148963040782,-0.3239839533811698,-1.1514711695299236,-0.014291123483181968,0.032550143823720734],"models":["../gs-assets/car-e126488c1734e214.bin","../gs-assets/car-84f9ddd701be04aa.bin","../gs-assets/car-faabab5f540314f0.bin"],"race":{"start":188,"stride":3,"initial":470,"chapters":[[0],[188],[466],[523],[887],[1500]],"models":[{"tag_height":0.272,"wheel_radius":0.033,"half_track":0.07944},{"tag_height":0.2039,"wheel_radius":0.033,"half_track":0.07995},{"tag_height":0.3177,"wheel_radius":0.033,"half_track":0.079555}]}}</script>
+<script src="../gs-assets/replay-6de0cd7f15cb1178.js"></script>
 </html>
