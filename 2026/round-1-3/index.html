@@ -77,18 +77,43 @@ a.badge{font-size:12px;letter-spacing:.01em}
 .related{color:var(--mint);font-size:12px;display:block;padding:9px 0;text-underline-offset:4px}
 @media(max-width:490px){.identity h1{font-size:14px;letter-spacing:0}.identity{gap:7px}a.badge{font-size:11px;padding:7px}}
 @media(max-height:460px){header .identity{display:flex}header .identity>div{display:none}header a.badge{font-size:11px;padding:5px}}
+#onboard{border-color:#508a7b;color:var(--mint);display:inline-flex;justify-content:center;align-items:center;gap:5px}
+#onboard[aria-pressed=true]{background:var(--mint);border-color:var(--mint);color:#0a2530}
+#onboard svg{height:1.1em;width:1.15em}
+#locator{position:absolute;bottom:14px;right:14px;width:clamp(135px,23%,215px);border:1px solid #d8e8fc52;background:#071725d9;padding:2px;border-radius:9px;box-shadow:0 2px 15px #060e1c47}
+#locator canvas{display:block;aspect-ratio:540/332;width:100%;height:auto;cursor:pointer;pointer-events:none}
+#locator[data-small=true]{padding:6px 10px;width:auto;font-size:11px;color:var(--mint)}
+#locator[data-small=true] canvas{display:none}
+#locator[data-small=true]::after{content:"マップ"}
+#status{max-width:94%;line-height:1.45;box-sizing:border-box}
+#stage[data-camera="onboard"]~#status{border-left:3px solid var(--car,var(--mint))}
+@media(max-width:740px) and (min-height:461px){
+ nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+ nav button{padding:7px 3px;min-width:0;overflow:hidden;text-overflow:ellipsis}
+ nav button[data-id]:not([data-id="-1"]){font-size:0}
+ nav button[data-id]:not([data-id="-1"])::after{content:attr(data-compact);font-size:clamp(10px,2.9vw,12px)}
+ #locator{width:clamp(104px,33%,156px);bottom:9px;right:9px}
+}
+@media(max-height:460px){
+ #locator{width:min(18%,128px);right:7px;bottom:7px}
+ #onboard svg{display:none}
+ nav{gap:4px;justify-content:flex-end}
+ nav button{min-width:0;flex:0 1 auto;padding:5px 6px;overflow:hidden;text-overflow:ellipsis}
+}
 </style>
 <header>
 <div class="identity"><a class="badge" href="../" aria-label="トップへ戻る">← トップへ戻る</a><div><h1>予選 第3レース</h1><small>3D Gaussian Splatting</small></div></div>
 <nav aria-label="視点の切り替え">
 <button data-id="-1">全景</button><button id="above">真上</button>
-<button data-id="0" data-short="①Makers Disco" title="①Makers Disco" style="--c:#ff974a"><b>①</b>Makers Disco</button>
-<button data-id="1" data-short="②Overdrive" title="②Overdrive" style="--c:#ffe05a"><b>②</b>Overdrive</button>
-<button data-id="2" data-short="③たぶん曲がれます" title="③たぶん曲がれます" style="--c:#56e790"><b>③</b>たぶん曲がれます</button>
+<button id="onboard" aria-controls="stage" aria-pressed="false" title="車載と追従を切り替え"><svg aria-hidden="true" viewBox="0 0 20 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="1" y="3" width="12" height="10" rx="2"/><path d="M13 6l6-3v10l-6-3z"/></svg>車載</button>
+<button data-id="0" data-compact="①Makers Disco" data-short="①Makers Disco" title="①Makers Disco" style="--c:#ff974a"><b>①</b>Makers Disco</button>
+<button data-id="1" data-compact="②Overdrive" data-short="②Overdrive" title="②Overdrive" style="--c:#ffe05a"><b>②</b>Overdrive</button>
+<button data-id="2" data-compact="③たぶん曲がれます" data-short="③たぶん曲がれます" title="③たぶん曲がれます" style="--c:#56e790"><b>③</b>たぶん曲がれます</button>
 </nav></header>
 <div id="split"><main>
 <canvas id="stage" aria-label="コースの3D表示"></canvas>
 <svg id="routes" aria-hidden="true"><path id="trail0" stroke="#ff974a"/><path id="trail1" stroke="#ffe05a"/><path id="trail2" stroke="#56e790"/></svg>
+<button id="locator" hidden aria-label="ミニマップをたたむ" aria-expanded="true"><canvas width="540" height="332" aria-hidden="true"></canvas></button>
 <aside id="status"></aside><div id="err" role="alert">コースを読み込んでいます…</div>
 </main>
 <aside id="ref" aria-label="場面選択と追跡状況">
@@ -116,17 +141,17 @@ a.badge{font-size:12px;letter-spacing:.01em}
 <time class="desktop" id="total">04:21.36</time>
 <select aria-label="再生速度" id="speed"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></div>
 <div class="meta">
-<details><summary>再現方法と操作</summary><div class="notes"><p>会場録音からRCカーの走行音を抽出しました。ほかの音と重なる場面では走行音が弱くなることがあります。</p><p>車両の位置と向きを約0.1秒ごとに推定し、会場の3Dガウス上で再生します。番号はチームの識別用です。</p><p>全景と真上では、上空からの観測を加えて床と壁を再構成した「GS 20 俯瞰」を表示します。床の一部は周囲の色から補間しています。低い視点では従来のGSに切り替わります。右下の「↻」で表示を比較できます。場面を選ぶと一時停止し、全景に戻ります。</p>
+<details><summary>再現方法と操作</summary><div class="notes"><p>会場録音からRCカーの走行音を抽出しました。ほかの音と重なる場面では走行音が弱くなることがあります。</p><p>車両の位置と向きを約0.1秒ごとに推定し、会場の3Dガウス上で再生します。番号はチームの識別用です。</p><p>全景・真上・車載は上空と低い位置からの観測を組み合わせたGS 20で表示します。床の一部は補間しています。右下の「↻」で従来のGSと比較できます。場面を選ぶと一時停止し、全景に戻ります。</p>
 <p>①Makers Disco　②Overdrive　③たぶん曲がれます</p>
 <p>追跡点の間は補間し、追跡できない区間ではその車両を隠します。車体は各チームの車両をもとにした模型です。軸距は260 mmと仮定しています。「位置固定」は静止と推定して同じ座標に置いた区間です。再設置や接触で動いた区間も含むため、表示中の車体が常に自走しているとは限りません。車輪の回転と舵角は軌跡から計算した演出です。</p>
-<p>車名を選ぶと追従します。「全景」で視点をリセットできます。「軌跡」は直近約1.5秒の推定経路を表示します。</p>
+<p>「車載」で選んだ車の前方を表示します。各車の模型と推定した走行位置から作った仮想視点です。車名で乗り換え、もう一度「車載」を押すと追従に戻ります。追跡できない間は全景に戻り、位置が分かると自動で車載に復帰します。車載中の軌跡はミニマップに表示します。マップはタップでたためます。「軌跡」は直近約1.5秒の推定経路を表示します。</p>
 <p>ドラッグで回転、Shift＋ドラッグで全景を移動、ホイールやピンチでズームできます。左右キーで1サンプルずつ送り、スペースで再生・一時停止できます。</p>
 </div></details>
-<small class="desktop">車名を選んで追従　/　ドラッグで回転　/　ホイールでズーム</small>
+<small class="desktop">車名で車を選択　/　「車載」で視点切替　/　ドラッグで回転</small>
 <div class="toggles"><button id="col" aria-live="polite" data-mode="20" title="俯瞰と従来のGSを比較">GS 20 俯瞰 ↻</button><button id="sync" aria-pressed="true">場面</button><button id="tags" aria-pressed="true">車名</button><button id="trails" aria-pressed="true">軌跡</button></div>
 </div></footer>
 <audio src="motor.m4a" id="motor" preload="metadata" playsinline></audio>
 
-<script id="data" type="application/json">{"overhead":"../gs-assets/overhead-d034c4e9a66ac947.bin","world":"../gs-assets/course-6a20b6941ea8e6c5.bin","path":"../gs-assets/path-d3879800caaa99b7.bin","period":0.1001,"inverse":[-0.03525526542374379,0.3237007571374189,-1.1050450164678947,0.004562272817120192,-1.1055148963040782,-0.3239839533811698,-1.1514711695299236,-0.014291123483181968,0.032550143823720734],"models":["../gs-assets/car-a81e0d22d1d1b618.bin","../gs-assets/car-7df45b7eb505eb02.bin","../gs-assets/car-e99874ecf5f80688.bin"],"race":{"start":527,"stride":3,"initial":538,"chapters":[[0],[527],[551],[750],[1729],[2380]],"models":[{"tag_height":0.2963,"wheel_radius":0.033,"half_track":0.07944},{"tag_height":0.1591,"wheel_radius":0.033,"half_track":0.078625},{"tag_height":0.3311,"wheel_radius":0.033,"half_track":0.07896}]}}</script>
-<script src="../gs-assets/replay-6de0cd7f15cb1178.js"></script>
+<script id="data" type="application/json">{"driverMounts":[[-0.058,0.255,15],[0.02,0.17,16],[-0.065,0.269,16]],"overhead":"../gs-assets/overhead-d034c4e9a66ac947.bin","world":"../gs-assets/course-6a20b6941ea8e6c5.bin","path":"../gs-assets/path-d3879800caaa99b7.bin","period":0.1001,"inverse":[-0.03525526542374379,0.3237007571374189,-1.1050450164678947,0.004562272817120192,-1.1055148963040782,-0.3239839533811698,-1.1514711695299236,-0.014291123483181968,0.032550143823720734],"models":["../gs-assets/car-a81e0d22d1d1b618.bin","../gs-assets/car-7df45b7eb505eb02.bin","../gs-assets/car-e99874ecf5f80688.bin"],"race":{"start":527,"stride":3,"initial":538,"chapters":[[0],[527],[551],[750],[1729],[2380]],"models":[{"tag_height":0.2963,"wheel_radius":0.033,"half_track":0.07944},{"tag_height":0.1591,"wheel_radius":0.033,"half_track":0.078625},{"tag_height":0.3311,"wheel_radius":0.033,"half_track":0.07896}]}}</script>
+<script src="../gs-assets/replay-2d3a85352a8353d2.js"></script>
 </html>
