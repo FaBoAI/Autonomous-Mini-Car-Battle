@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>レースリプレイ | Autonomous Mini Car Battle 2026</title>
+<meta name="description" content="Autonomous Mini Car Battle 2026。予選から決勝までのレースを、全景、真上、各車の追従視点で再生できます。">
+<meta name="theme-color" content="#0b141e">
+<style>
+:root{color-scheme:dark;--fg:#f3f7fb;--sub:#a7b9c6;--bg:#0b141e;--mint:#80f4ce;--line:#2d404e;--card:#14232f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic UI",Meiryo,sans-serif}
+header,main,footer{margin:auto;width:min(92%,1230px)}
+header,.brand,.bar,label,.race,.teams,.driver,.play,footer{display:flex;align-items:center}
+header,.bar,footer{justify-content:space-between}
+header{padding:22px 0;gap:8px}
+.brand{font:italic 780 clamp(16px,1.65vw,22px)/1.1 Arial,sans-serif;letter-spacing:-.035em}
+.brand b{color:var(--mint);margin-left:.28em}
+.flag{width:35px;height:24px;background:repeating-conic-gradient(var(--mint) 0 25%,transparent 0 50%) 0/14px 12px;transform:skewX(-18deg);margin:0 15px 0 4px;flex:none}
+.date,time,.kicker,footer span{font:600 13px ui-monospace,Menlo,monospace;letter-spacing:.06em;color:var(--sub)}
+.hero{position:relative;isolation:isolate;overflow:hidden;padding:clamp(44px,6vw,88px) 4.4%;background:radial-gradient(ellipse at 78% 61%,#538583 0,#204752 26%,transparent 58%),linear-gradient(110deg,#122531 37%,#13222e 75%);border-radius:16px;border:1px solid #36505b}
+.hero::before{content:"";position:absolute;inset:0;z-index:-2;background:repeating-linear-gradient(152deg,transparent 0 112px,#7de7d32a 112px 114px,transparent 114px 122px,#9dfad736 122px 134px,transparent 134px 208px);mask-image:linear-gradient(90deg,transparent 33%,#000)}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#0918229c,transparent 36%)}
+.hero h1{font-size:clamp(30px,4.22vw,60px);letter-spacing:-.045em;line-height:1.15;margin:15px 0 18px;font-weight:850}
+.kicker{font-weight:700;font-size:13px;color:var(--mint);letter-spacing:.16em}
+.hero p{font-size:14px;font-weight:500;color:#c6d9df;margin:0}
+.cars{position:absolute;inset:0 1% 0 44%;z-index:-1;pointer-events:none}
+.cars img{width:38%;height:88%;position:absolute;object-fit:contain;filter:drop-shadow(-4px 12px 6px #050c15a8)}
+.cars img:first-child{right:0;top:0;transform:rotate(-4deg)}
+.cars img:nth-child(2){left:1%;bottom:1%;width:35%;height:78%}
+.cars img:last-child{left:29%;bottom:1%;width:40%;height:96%}
+.bar{padding:33px 0 0;gap:15px}
+.bar strong{font-size:23px;letter-spacing:.04em}
+label{font-size:13px;color:var(--sub);gap:10px}
+select{background:#13232f;color:var(--fg);font:inherit;font-weight:600;border-radius:7px;border:1px solid #435667;padding:9px 12px;cursor:pointer}
+h2{font-size:16px;color:var(--mint);margin:26px 0 10px;display:flex;align-items:center;gap:12px;letter-spacing:.05em}
+h2:before{content:"";width:13px;height:15px;transform:skew(-15deg);border-left:6px solid currentColor;border-right:4px solid currentColor;box-sizing:border-box;margin-left:2px}
+h2:after{content:"";background:var(--line);height:1px;flex:1}
+.race{color:inherit;text-decoration:none;padding:10px clamp(14px,2vw,26px);background:var(--card);border:1px solid #293b4a;border-radius:10px;margin:8px 0;min-height:86px;gap:1.4%;transition:background .15s,border .15s}
+[hidden]{display:none!important}
+.race:hover,.race:focus-visible{background:#1c3340;border-color:#64caaa}
+:focus-visible{outline:2px solid var(--mint);outline-offset:4px}
+.heat{font-size:16px;font-weight:720;white-space:nowrap;width:9%;min-width:85px}
+.teams{flex:1;gap:1.6%;min-width:0}
+.driver{flex:1.1 1 0;gap:7px;font-weight:600;font-size:clamp(12px,1.1vw,15px);line-height:1.38;min-width:0;overflow-wrap:anywhere}
+.driver:nth-child(2){flex:1}
+.driver:last-child{flex:1.22}
+.driver img{width:clamp(47px,4.85vw,68px);height:56px;object-fit:contain;filter:drop-shadow(1px 3px 2px #0007)}
+.driver b{flex-shrink:0;font-weight:500;font-size:17px;color:#ff974a}
+.driver:nth-child(2) b{color:#ffe05a}
+.driver:nth-child(3) b{color:#56e790}
+time{letter-spacing:0}
+.play{flex:none;justify-content:center;width:34px;height:34px;border-radius:50%;background:#203f46;color:var(--mint)}
+.play:before{content:"";display:block;margin-left:3px;border:6px solid transparent;border-left:9px solid currentColor;border-right:0}
+.race:is(:hover,:focus-visible) .play{color:#101e29;background:var(--mint)}
+footer{margin-top:38px;padding:18px 0 35px;border-top:1px solid var(--line);color:var(--sub);font-size:12px;gap:18px}
+footer span{font-size:11px;letter-spacing:.02em}
+@media(max-width:980px){.driver{gap:4px}.race{padding:11px}.driver img{width:40px}.heat{font-size:14px;min-width:76px}.play{width:28px;height:28px}.hero p{font-size:12px}}
+@media(max-width:800px){
+header{padding:17px 0}.date{font-size:11px}.hero{padding:32px 4% 36px}.kicker{font-size:11px}.hero p{max-width:40%}
+.race{display:grid;grid-template-columns:1fr auto auto;gap:8px 13px;padding:13px 17px}
+.heat{font-size:16px;width:auto}.teams{grid-row:2;grid-column:1/-1}.driver{flex-direction:column;text-align:center;font-size:13px;position:relative;gap:1px}
+.driver b{position:absolute;top:0;left:0;font-size:16px}.driver img{height:59px;width:70%;max-width:94px}.teams{align-items:flex-start}
+.bar{padding-top:24px}.bar strong{font-size:19px}label span{display:none}select{max-width:52vw;padding:8px 5px}
+h2{margin:22px 0 8px}.play{width:26px;height:26px}.play:before{border-width:5px 0 5px 8px}
+}
+@media(max-width:600px){
+.brand{font-size:clamp(13px,4.05vw,18px)}.flag{width:24px;height:18px;background-size:10px 9px;margin-right:10px}.date{display:none}
+.hero{padding:24px 6% 0;border-radius:12px;background:radial-gradient(ellipse at 59% 84%,#447a7e 0,#1d4452 30%,transparent 65%),#132631}
+.hero::before{mask-image:linear-gradient(0deg,black 20%,transparent 80%)}.hero h1{font-size:clamp(28px,8.7vw,43px);margin:8px 0 9px}.hero p{max-width:100%;font-size:11px}.cars{position:relative;inset:auto;width:110%;height:43vw;margin:0 -5% 1%}
+.cars img:nth-child(2){left:0}.cars img:last-child{left:28%;width:43%}
+.race{padding:10px 12px 13px;gap:7px 11px}.driver,.driver:nth-child(2),.driver:last-child{flex:1;font-size:12px}.driver img{height:54px}.driver b{font-size:14px}.heat,h2{font-size:15px}footer span{display:none}
+}
+</style></head>
+<body>
+<header><div class="brand"><i class="flag" aria-hidden="true"></i>Autonomous Mini Car Battle <b>2026</b></div><span class="date">2026.12.12</span></header>
+<main>
+<div class="hero"><div class="kicker">3D GAUSSIAN SPLATTING</div><h1>レースリプレイ</h1><p>全景・真上・各車の追従視点で走行を再現</p><div class="cars" aria-hidden="true"><img src="gs-assets/car-7df45b7eb505eb02.webp" alt="" fetchpriority="high"><img src="gs-assets/car-099cfe0194d47bf3.webp" alt="" fetchpriority="high"><img src="gs-assets/car-a81e0d22d1d1b618.webp" alt="" fetchpriority="high"></div></div>
+<div class="bar"><strong>レース一覧</strong><label><span>チームで絞り込む</span><select aria-label="チームで絞り込む"><option value="">全チーム</option><option>AI自動運転ラジコンカー愛好会</option><option>chu～turns</option><option>D-giken-A</option><option>F3_pixel_f</option><option>Makers Disco</option><option>Overdrive</option><option>Team FaBo</option><option>たぶん曲がれます</option><option>チームひとり</option><option>ルーキーなのに無制限</option><option>奇走！珍獣チーム</option><option>村田機械AI同好会</option></select></label></div>
+<nav aria-label="参加チームとレース">
+<h2>予選</h2><a class="race" href="./round-1-1/" aria-label="予選 第1レース　D-giken-A、chu～turns、ルーキーなのに無制限">
+ <span class="heat">第1レース</span><span class="teams"><span class="driver"><b style="color:#ff974a">①</b><img alt="" src="gs-assets/car-afc9b5369b5510e4.webp"><span>D-giken-A</span></span><span class="driver"><b style="color:#ffe05a">②</b><img alt="" src="gs-assets/car-5c2a255ff34bff20.webp"><span>chu～turns</span></span><span class="driver"><b style="color:#56e790">③</b><img alt="" src="gs-assets/car-099cfe0194d47bf3.webp"><span>ルーキーなのに無制限</span></span></span>
+ <time>03:11</time><span class="play" aria-hidden="true"></span></a>
+<a class="race" href="./round-1-2/" aria-label="予選 第2レース　Team FaBo、村田機械AI同好会、AI自動運転ラジコンカー愛好会">
+ <span class="heat">第2レース</span><span class="teams"><span class="driver"><b style="color:#ffab70">①</b><img alt="" src="gs-assets/car-80776534db4eb0ba.webp"><span>Team FaBo</span></span><span class="driver"><b style="color:#ffda6e">②</b><img alt="" src="gs-assets/car-f733f84857c58346.webp"><span>村田機械AI同好会</span></span><span class="driver"><b style="color:#d6fa52">③</b><img alt="" src="gs-assets/car-1c8e8d9dfe9c4ae9.webp"><span>AI自動運転ラジコンカー愛好会</span></span></span>
+ <time>05:03</time><span class="play" aria-hidden="true"></span></a>
+<a class="race" href="./round-1-3/" aria-label="予選 第3レース　Makers Disco、Overdrive、たぶん曲がれます">
+ <span class="heat">第3レース</span><span class="teams"><span class="driver"><b style="color:#ff974a">①</b><img alt="" src="gs-assets/car-a81e0d22d1d1b618.webp"><span>Makers Disco</span></span><span class="driver"><b style="color:#ffe05a">②</b><img alt="" src="gs-assets/car-7df45b7eb505eb02.webp"><span>Overdrive</span></span><span class="driver"><b style="color:#56e790">③</b><img alt="" src="gs-assets/car-e99874ecf5f80688.webp"><span>たぶん曲がれます</span></span></span>
+ <time>04:21</time><span class="play" aria-hidden="true"></span></a>
+<a class="race" href="./round-1-4/" aria-label="予選 第4レース　奇走！珍獣チーム、チームひとり、F3_pixel_f">
+ <span class="heat">第4レース</span><span class="teams"><span class="driver"><b style="color:#ff974a">①</b><img alt="" src="gs-assets/car-e126488c1734e214.webp"><span>奇走！珍獣チーム</span></span><span class="driver"><b style="color:#ffe05a">②</b><img alt="" src="gs-assets/car-84f9ddd701be04aa.webp"><span>チームひとり</span></span><span class="driver"><b style="color:#56e790">③</b><img alt="" src="gs-assets/car-faabab5f540314f0.webp"><span>F3_pixel_f</span></span></span>
+ <time>03:24</time><span class="play" aria-hidden="true"></span></a>
+<h2>敗者復活戦</h2><a class="race" href="./repechage-1/" aria-label="敗者復活戦 第1レース　D-giken-A、chu～turns、AI自動運転ラジコンカー愛好会">
+ <span class="heat">第1レース</span><span class="teams"><span class="driver"><b style="color:#ff974a">①</b><img alt="" src="gs-assets/car-afc9b5369b5510e4.webp"><span>D-giken-A</span></span><span class="driver"><b style="color:#ffe05a">②</b><img alt="" src="gs-assets/car-5c2a255ff34bff20.webp"><span>chu～turns</span></span><span class="driver"><b style="color:#56e790">③</b><img alt="" src="gs-assets/car-1c8e8d9dfe9c4ae9.webp"><span>AI自動運転ラジコンカー愛好会</span></span></span>
+ <time>03:31</time><span class="play" aria-hidden="true"></span></a>
+<a class="race" href="./repechage-2/" aria-label="敗者復活戦 第2レース　D-giken-A、奇走！珍獣チーム、チームひとり">
+ <span class="heat">第2レース</span><span class="teams"><span class="driver"><b style="color:#ff974a">①</b><img alt="" src="gs-assets/car-afc9b5369b5510e4.webp"><span>D-giken-A</span></span><span class="driver"><b style="color:#ffe05a">②</b><img alt="" src="gs-assets/car-e126488c1734e214.webp"><span>奇走！珍獣チーム</span></span><span class="driver"><b style="color:#56e790">③</b><img alt="" src="gs-assets/car-84f9ddd701be04aa.webp"><span>チームひとり</span></span></span>
+ <time>03:21</time><span class="play" aria-hidden="true"></span></a>
+<h2>準決勝</h2><a class="race" href="./semifinal-1/" aria-label="準決勝 第1レース　ルーキーなのに無制限、村田機械AI同好会、Makers Disco">
+ <span class="heat">第1レース</span><span class="teams"><span class="driver"><b style="color:#ff974a">①</b><img alt="" src="gs-assets/car-099cfe0194d47bf3.webp"><span>ルーキーなのに無制限</span></span><span class="driver"><b style="color:#ffe05a">②</b><img alt="" src="gs-assets/car-f733f84857c58346.webp"><span>村田機械AI同好会</span></span><span class="driver"><b style="color:#56e790">③</b><img alt="" src="gs-assets/car-a81e0d22d1d1b618.webp"><span>Makers Disco</span></span></span>
+ <time>03:36</time><span class="play" aria-hidden="true"></span></a>
+<a class="race" href="./semifinal-2/" aria-label="準決勝 第2レース　Overdrive、F3_pixel_f、Team FaBo">
+ <span class="heat">第2レース</span><span class="teams"><span class="driver"><b style="color:#ff974a">①</b><img alt="" src="gs-assets/car-7df45b7eb505eb02.webp"><span>Overdrive</span></span><span class="driver"><b style="color:#ffe05a">②</b><img alt="" src="gs-assets/car-faabab5f540314f0.webp"><span>F3_pixel_f</span></span><span class="driver"><b style="color:#56e790">③</b><img alt="" src="gs-assets/car-80776534db4eb0ba.webp"><span>Team FaBo</span></span></span>
+ <time>03:56</time><span class="play" aria-hidden="true"></span></a>
+<h2>決勝</h2><a class="race" href="./final/" aria-label="決勝　ルーキーなのに無制限、Makers Disco、Overdrive">
+ <span class="heat">決勝</span><span class="teams"><span class="driver"><b style="color:#87f0af">①</b><img alt="" src="gs-assets/car-099cfe0194d47bf3.webp"><span>ルーキーなのに無制限</span></span><span class="driver"><b style="color:#80d6ff">②</b><img alt="" src="gs-assets/car-a81e0d22d1d1b618.webp"><span>Makers Disco</span></span><span class="driver"><b style="color:#ffb270">③</b><img alt="" src="gs-assets/car-7df45b7eb505eb02.webp"><span>Overdrive</span></span></span>
+ <time>04:11</time><span class="play" aria-hidden="true"></span></a>
+</nav>
+</main>
+<footer>丸数字は各レースでのチーム識別番号です。<span>Autonomous Mini Car Battle 2026</span></footer>
+<script>
+const menu=document.querySelector('select');
+function filterRaces(){
+ for(const a of document.querySelectorAll('.race'))a.hidden=!!menu.value && !Array.from(a.querySelectorAll('.driver span')).some(e=>e.textContent===menu.value);
+ for(const h of document.querySelectorAll('h2')){
+  let a=h.nextElementSibling;h.hidden=true;
+  while(a && a.matches('a')){if(!a.hidden){h.hidden=false;break}a=a.nextElementSibling}
+ }
+}
+menu.addEventListener('change',filterRaces);window.addEventListener('pageshow',filterRaces);
+</script></body></html>

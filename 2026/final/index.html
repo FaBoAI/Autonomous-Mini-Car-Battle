@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ja">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>決勝 ｜ ルーキーなのに無制限・Makers Disco・Overdrive</title>
+<style>
+:root{color-scheme:dark;--mint:#82f1ca;--ink:#0b151e;--light:#edf4fa;--muted:#acbfd0;--line:#314253}
+*{box-sizing:border-box}body{margin:0;height:100vh;height:100dvh;overflow:hidden;color:var(--light);background:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic",sans-serif;display:flex;flex-direction:column}
+header,footer{position:relative;background:#0e1823;padding:14px 2.8vw;z-index:2}
+header,nav,.row,.meta,.identity{display:flex;align-items:center;gap:10px}
+header{justify-content:space-between;border-bottom:1px solid var(--line);gap:14px;flex-wrap:wrap}
+.identity{gap:14px}.badge{display:grid;place-items:center;border:1px solid #42605d;border-radius:6px;color:var(--mint);letter-spacing:.06em;font:700 13px ui-monospace,monospace;padding:11px 10px}
+h1{font-size:18px;font-weight:650;margin:0;letter-spacing:.08em}
+small{color:var(--muted);font-size:11px;letter-spacing:.055em}
+button,select{font:inherit;font-weight:550;font-size:13px;color:#dce8f3;border:1px solid var(--line);background:#192533;border-radius:7px;padding:9px 12px;cursor:pointer;white-space:nowrap}
+button:hover,select:hover{background:#293946}button[aria-pressed=true]{background:#e2edf9;color:#10151c;border-color:#e2edf9}
+button:focus-visible,summary:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+nav{gap:6px;flex-wrap:wrap}nav b{color:var(--c);margin-right:4px}nav [aria-pressed=true] b{color:#131b25}nav [data-id][style][aria-pressed=true]{background:var(--c);border-color:var(--c)}
+main{position:relative;flex:auto;min-height:0;overflow:hidden;background:#1b222a}
+canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
+#routes{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:2.5;opacity:.85;filter:drop-shadow(0 1px 2px #101820)}
+.tag{position:absolute;pointer-events:none;top:0;left:0;white-space:nowrap;font-size:12px;font-weight:bold;color:var(--c);background:#0c101bed;border:1px solid var(--c);padding:4px 8px;border-radius:5px;will-change:transform}
+.tag:after{position:absolute;content:"";top:100%;height:var(--d);border-right:1px solid var(--c);left:calc(50% + var(--anchor))}
+#status{position:absolute;top:14px;left:2.8vw;color:#d2e4ed;font-size:12px;pointer-events:none;border-radius:6px;background:#081522d9;padding:6px 10px;font-variant-numeric:tabular-nums}
+#err{position:absolute;left:5%;top:38%;max-width:88%;color:#fdc3ac;background:#151d28;padding:12px;white-space:pre-wrap}
+footer{border-top:1px solid var(--line);padding-bottom:max(12px,env(safe-area-inset-bottom))}
+#play{min-width:78px;background:var(--mint);color:#0d2323;border-color:var(--mint)}
+#seek{flex:1 1 auto;accent-color:var(--mint);width:100%;min-width:32px;cursor:pointer}
+time{font-family:ui-monospace,monospace;white-space:nowrap;font-size:14px}
+.meta{margin-top:12px;justify-content:space-between;gap:12px}.toggles{display:flex;gap:6px}.toggles button{font-size:12px;padding:5px 10px}
+details{font-size:12px;color:#bac8d7;line-height:1.7}summary{cursor:pointer;white-space:nowrap}
+.notes{position:absolute;bottom:100%;left:2.8vw;z-index:4;background:#0b1520f5;padding:16px 18px;width:min(540px,94vw);max-height:53vh;overflow:auto;border:1px solid var(--line);border-radius:9px;color:#e3eef8;box-shadow:0 8px 30px #0005}
+.notes p{margin:0 0 7px}.notes p:last-child{margin:0}
+@media(max-width:920px){header,footer{padding:10px 2.8vw}header{gap:10px}nav,.row{gap:5px}button,select{padding:7px 8px;font-size:12px}.tag{font-size:11px;padding:2px 6px}time{font-size:12px}.desktop{display:none}#play{min-width:56px}#status{font-size:11px;top:7px}.meta{margin-top:8px}}
+@media(max-width:740px){header{justify-content:center}.identity{width:100%;gap:10px}.identity>div{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.badge{padding:5px 8px;font-size:11px}h1{font-size:15px}.identity small{font-size:10px}nav{width:100%}nav button{padding:6px;flex:auto}.meta{justify-content:space-between}#start{font-size:11px}.notes{max-height:48vh}}
+@media(max-width:490px){nav b{margin-right:2px}nav button{font-size:11px;padding:7px 3px}.identity small{display:none}.tag{font-size:10px}.row button,.row select{padding:7px 6px}.row,.meta{gap:4px}#status{font-size:10px}#play{min-width:46px}.hide-mobile{display:none}}
+@media(max-width:374px){nav b{display:none}nav button{font-size:10px}.row select{max-width:56px}}
+@media(max-height:460px){header,footer{padding:5px 2.8vw}.identity,.meta .desktop{display:none}nav{width:100%;justify-content:center}.meta{margin-top:4px}button,select,.toggles button{padding:4px 8px;font-size:11px}#status{font-size:10px;top:4px;padding:4px 6px}}
+@media(max-width:1130px){.long{display:none}header{gap:8px}.badge{padding:8px}.identity{gap:8px}nav button{padding:8px}}
+@media(max-width:740px){nav button{padding:6px 4px;font-size:11px}}
+@media(max-width:565px){nav{gap:4px}nav button{padding:7px 4px;font-size:11px}nav button[data-id="0"]{font-size:0}nav button[data-id="0"]:after{content:'①ルーキー';font-size:11px}nav button[data-id="0"] b{display:none}}
+@media(max-width:390px){nav{gap:3px}nav button,nav button[data-id="0"]:after{font-size:10px}nav b{display:inline}nav button{padding:6px 3px}}
+#split{display:flex;min-height:0;flex:auto}
+#split main{min-width:0}
+#ref{width:clamp(335px,28vw,540px);flex:none;background:#101e2b;border-left:1px solid var(--line);padding:18px;overflow:auto}
+#ref p{font-size:12px;line-height:1.65;color:var(--muted);margin:10px 0}
+#readings{padding:8px 0;border-block:1px solid var(--line);margin-top:14px}
+#readings div{display:flex;align-items:center;gap:4px;justify-content:space-between;font-size:12px;line-height:2.4}
+#readings strong{font-weight:550;color:var(--tone)}
+#readings span{color:#d2dfed;font-variant-numeric:tabular-nums}
+#chapter{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:10px 0}
+#chapter button{padding:8px;text-align:left;font-size:12px}
+#chapter button small{display:block;font:12px ui-monospace,monospace;color:var(--mint);margin-bottom:3px}
+#chapter button.current{border-color:var(--mint);background:#193732}
+#ref h2{font-size:13px;letter-spacing:.05em;margin:16px 0 0}
+@media(max-width:870px){#split{flex-direction:column}#ref{width:100%;border-left:0;border-top:1px solid var(--line);display:grid;grid-template-columns:42% 1fr;gap:4px 12px;padding:10px 12px;align-items:center}#ref[hidden]{display:none}#ref p,#readings,#ref h2{display:none}#chapter{gap:4px;margin:0}#chapter button{font-size:11px;padding:5px}#chapter button small{font-size:10px;margin-bottom:1px}}
+@media(max-height:500px){#split{flex-direction:row}#ref{display:block;width:28vw;padding:6px}#ref[hidden]{display:none}#ref p,#readings,#ref h2{display:none}#chapter{gap:2px;margin:0}#chapter button{font-size:10px;padding:3px}#chapter button small{font-size:9px;margin-bottom:1px}}
+@media(max-width:460px){.toggles button{padding:5px}.meta{gap:2px}summary{font-size:11px}#chapter button{padding:4px 2px;font-size:10px}}
+@media(max-width:590px){.meta{flex-wrap:wrap;gap:5px}.toggles{gap:4px}.toggles button{padding:5px 4px;font-size:11px}.meta summary{font-size:10px}.meta .desktop{display:none}}
+#col{font-variant-numeric:tabular-nums;min-width:9em;color:var(--mint);border-color:#47796e}
+#col[data-mode="17"]{color:#cae2ff;border-color:#57728b}#col[data-mode="0"]{color:var(--muted);border-color:var(--line)}
+@media(max-width:590px){.toggles{flex-wrap:wrap}#col{min-width:8.1em}}
+
+#sound{min-width:6.5em;white-space:nowrap}
+#sound[aria-pressed=true]{color:var(--mint);background:#162b30;border-color:#3c6867}
+@media(max-width:740px){#sound{min-width:3.8em}#sound .wide{display:none}}
+@media(max-width:520px){.row{flex-wrap:wrap;justify-content:space-between}.row #seek{flex:0 0 100%;order:-1}.row time{font-size:11px}}
+
+.badge{text-decoration:none;white-space:nowrap;font-family:inherit}
+.badge:hover,.badge:focus-visible{color:#0e1823;background:var(--mint)}
+#ref h2{margin-top:0}
+@media(max-width:870px){#ref:not([hidden]){display:block}#chapter{grid-template-columns:repeat(3,1fr);margin:0}}
+@media(max-height:460px){.identity{display:flex;width:auto}.identity>div{display:none}header{flex-wrap:nowrap}nav{flex:1}.badge{padding:5px 6px}#chapter{grid-template-columns:repeat(2,1fr)}}
+a.badge{font-size:12px;letter-spacing:.01em}
+.related{color:var(--mint);font-size:12px;display:block;padding:9px 0;text-underline-offset:4px}
+@media(max-width:490px){.identity h1{font-size:14px;letter-spacing:0}.identity{gap:7px}a.badge{font-size:11px;padding:7px}}
+@media(max-height:460px){header .identity{display:flex}header .identity>div{display:none}header a.badge{font-size:11px;padding:5px}}
+</style>
+<header>
+<div class="identity"><a class="badge" href="../" aria-label="トップへ戻る">← トップへ戻る</a><div><h1>決勝</h1><small>3D Gaussian Splatting</small></div></div>
+<nav aria-label="視点の切り替え">
+<button data-id="-1">全景</button><button id="above">真上</button>
+<button data-id="0" data-short="①ルーキー" title="①ルーキーなのに無制限" style="--c:#87f0af"><b>①</b>ルーキーなのに無制限</button>
+<button data-id="1" data-short="②Makers Disco" title="②Makers Disco" style="--c:#80d6ff"><b>②</b>Makers Disco</button>
+<button data-id="2" data-short="③Overdrive" title="③Overdrive" style="--c:#ffb270"><b>③</b>Overdrive</button>
+</nav></header>
+<div id="split"><main>
+<canvas id="stage" aria-label="コースの3D表示"></canvas>
+<svg id="routes" aria-hidden="true"><path id="trail0" stroke="#87f0af"/><path id="trail1" stroke="#80d6ff"/><path id="trail2" stroke="#ffb270"/></svg>
+<aside id="status"></aside><div id="err" role="alert">コースを読み込んでいます…</div>
+</main>
+<aside id="ref" aria-label="場面選択と追跡状況">
+<div><h2>場面を選ぶ</h2>
+<div id="chapter"><button id="ch0"><small>00:01.70</small>スタート直前</button>
+<button id="ch1"><small>00:12.91</small>③の復帰</button>
+<button id="ch2"><small>03:01.78</small>走行終了・P1</button>
+<button id="ch3"><small>03:26.41</small>縦列駐車</button>
+<button id="ch4"><small>03:42.22</small>②の帰路</button>
+<button id="ch5"><small>03:58.44</small>最後のコーナー</button>
+</div>
+<div id="readings">
+<div style="--tone:#87f0af"><strong>① ルーキーなのに無制限</strong><span id="rs0"></span></div>
+<div style="--tone:#80d6ff"><strong>② Makers Disco</strong><span id="rs1"></span></div>
+<div style="--tone:#ffb270"><strong>③ Overdrive</strong><span id="rs2"></span></div>
+</div>
+
+<p>番号はチーム順です。走行終了の合図から、駐車区画に戻る様子まで収録しています。車体を追えない区間は非表示です。</p>
+</div></aside></div>
+<footer>
+<div class="row"><button id="play">▶ 再生</button>
+<button id="sound" aria-label="走行音" aria-pressed="true" aria-controls="motor" title="走行音を切り替え"><span class="wide">走行</span>音 <span id="soundlabel">入</span></button>
+<button id="start" title="00:01.30 に移動">スタート直前</button>
+<time id="clock"></time><input type="range" id="seek" min="0" max="2503" step="0.01" aria-label="再生位置">
+<time class="desktop" id="total">04:10.55</time>
+<select aria-label="再生速度" id="speed"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></div>
+<div class="meta">
+<details><summary>再現方法と操作</summary><div class="notes"><p>会場録音からRCカーの走行音を抽出しました。ほかの音と重なる場面では走行音が弱くなることがあります。</p><p>車両の位置と向きを約0.1秒ごとに推定し、会場の3Dガウス上で再生します。番号はチームの識別用です。</p><p>「色」で会場の色の表現を切り替えられます。場面を選ぶと一時停止し、全景に戻ります。</p>
+<p>①ルーキーなのに無制限　②Makers Disco　③Overdrive</p>
+<p>追跡点の間は補間し、追跡できない区間ではその車両を隠します。車体は各チームの車両をもとにした模型です。軸距は260 mmと仮定しています。「位置固定」は静止と推定して同じ座標に置いた区間です。再設置や接触で動いた区間も含むため、表示中の車体が常に自走しているとは限りません。車輪の回転と舵角は軌跡から計算した演出です。</p>
+<p>車名を選ぶと追従します。「全景」で視点をリセットできます。「軌跡」は直近約1.5秒の推定経路を表示します。</p>
+<p>ドラッグで回転、Shift＋ドラッグで全景を移動、ホイールやピンチでズームできます。左右キーで1サンプルずつ送り、スペースで再生・一時停止できます。</p>
+</div></details>
+<small class="desktop">車名を選んで追従　/　ドラッグで回転　/　ホイールでズーム</small>
+<div class="toggles"><button id="col" aria-live="polite" data-mode="18" title="色の比較　方向別18 → 共通17 → 基準">色 18 方向別 ↻</button><button id="sync" aria-pressed="true">場面</button><button id="tags" aria-pressed="true">車名</button><button id="trails" aria-pressed="true">軌跡</button></div>
+</div></footer>
+<audio src="motor.m4a" id="motor" preload="metadata" playsinline></audio>
+
+<script id="data" type="application/json">{"world":"../gs-assets/course-6a20b6941ea8e6c5.bin","path":"../gs-assets/path-c11eb621319f4f40.bin","period":0.1001,"inverse":[-0.03525526542374379,0.3237007571374189,-1.1050450164678947,0.004562272817120192,-1.1055148963040782,-0.3239839533811698,-1.1514711695299236,-0.014291123483181968,0.032550143823720734],"models":["../gs-assets/car-099cfe0194d47bf3.bin","../gs-assets/car-a81e0d22d1d1b618.bin","../gs-assets/car-7df45b7eb505eb02.bin"],"race":{"start":13,"stride":3,"initial":19,"chapters":[[17],[129],[1816],[2062],[2220],[2382]],"models":[{"tag_height":0.2724,"wheel_radius":0.036,"half_track":0.088},{"tag_height":0.2963,"wheel_radius":0.033,"half_track":0.0785},{"tag_height":0.1591,"wheel_radius":0.033,"half_track":0.0785}]}}</script>
+<script src="../gs-assets/replay-6bdd02d9c58b27f1.js"></script>
+</html>
